@@ -3,7 +3,7 @@ window.socHTML=()=>[["WhatsApp",C.WHATSAPP_URL],["Facebook (الصفحة الش�
 document.addEventListener("click",e=>{const a=e.target.closest("[data-miss]");if(a){e.preventDefault();alert("رابط "+a.dataset.miss+" لم يُضف بعد. عدّله في js/config.js")}});
 const h=document.getElementById("hd");
 if(h){const cur=location.pathname.split("/").pop()||"index.html";
-h.innerHTML=`<a class="brand" href="index.html"><img src="assets/logo.jpg" alt="NextGen Academy"><span>NextGen Academy</span></a><nav>${[["index.html","الرئيسية"],["learn.html","الدروس"],["quizzes.html","الاختبارات"],["dashboard.html","لوحة الطالب"]].map(([u,t])=>`<a href="${u}" class="${cur===u?"on":""}">${t}</a>`).join("")}</nav><span class="chip" id="sn"></span>`;
+h.innerHTML=`<a class="brand" href="index.html"><img src="assets/logo.jpg" alt="NextGen Academy"><span>NextGen Academy</span></a><nav>${[["learn.html","الدروس"],["quizzes.html","الاختبارات"],["dashboard.html","لوحة الطالب"]].map(([u,t])=>`<a href="${u}" class="${cur===u?"on":""}">${t}</a>`).join("")}</nav><span class="chip" id="sn"></span>`;
 const sn=()=>{const s=window.Student&&Student.get();document.getElementById("sn").textContent=s?"👤 "+s.name:""};sn();addEventListener("student",sn)}
 const f=document.getElementById("ft");if(!f)return;
 f.innerHTML=`<div class="wrap fg"><div><a class="brand" href="index.html"><img src="assets/logo.jpg" alt="NextGen Academy">NextGen Academy</a><p>C Programming Mastery<br>Understand the Language. Master the Memory. Build Real Software.</p><div class="soc">${socHTML()}</div></div>
