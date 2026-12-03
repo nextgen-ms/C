@@ -1,0 +1,2 @@
+window.hl=function(c){return c.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/(\/\/.*|\/\*[\s\S]*?\*\/)|("[^"\n]*")|(#\w+)|\b(int|char|float|double|void|return|if|else|for|while|struct|sizeof|const|unsigned|long|short|NULL)\b|\b(\d+)\b/g,
+(m,a,s,p,k,n)=>a?`<span class=c>${m}</span>`:s?`<span class=s>${m}</span>`:p?`<span class=pp>${m}</span>`:k?`<span class=k>${m}</span>`:`<span class=nn>${m}</span>`)};

@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NextGen Academy | C Programming Mastery</title>
+<meta name="description" content="كورس C Programming Mastery مع م. محمد سيد من NextGen Academy">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body><div id="sp"></div>
+<nav class="top"><div class="wrap"><a class="brand" href="#home"><img src="assets/logo.jpg" alt="NextGen Academy">NextGen Academy</a>
+<button class="burger" aria-label="القائمة" aria-expanded="false" id="bg">☰</button>
+<div class="links" id="lk"><a href="#home">الرئيسية</a><a href="#overview">نظرة على الكورس</a><a href="#curriculum">المنهج</a><a href="#instructor">المدرب</a><a href="quizzes.html">الاختبارات</a><a href="dashboard.html">لوحة الطالب</a><a href="#contact">تواصل</a></div></div></nav>
+<main>
+<section id="home" class="wrap hero"><div>
+<span class="tag">NextGen Academy</span><h1>C Programming Mastery</h1>
+<p style="font-size:1.15rem;color:var(--t);margin:8px 0">From Zero to Professional C Developer</p>
+<p>كورس واحد متكامل يأخذك من أساسيات الحاسب إلى المؤشرات وإدارة الذاكرة وكتابة كود احترافي. الشرح بالعربية، والكود والمصطلحات بالإنجليزية.</p>
+<p class="tag" dir="ltr" style="text-align:right">Understand the Language. Master the Memory. Build Real Software.</p>
+<div class="btns"><a class="btn p" href="#curriculum">Explore Curriculum</a><a class="btn" href="learn.html">Start Learning</a></div>
+<div class="stats"><div><b data-n="12">0</b><span>مرحلة تعليمية</span></div><div><b data-n="3">0</b><span>مستويات اختبار</span></div><div><b data-n="62">0</b><span>دروس مكتملة الآن</span></div></div></div>
+<div class="vis"><span class="fs f1">{ }</span><span class="fs f2">*p</span><span class="fs f3">&amp;x</span><span class="fs f4">0x7ffe</span><img class="hlogo" src="assets/logo.jpg" alt="NextGen Academy logo"><div class="term" aria-label="Terminal animation"><div class="bar"><i></i><i></i><i></i></div><pre id="ty" aria-live="off"></pre></div></div></section>
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section id="overview" class="alt"><div class="wrap"><h2>لماذا لغة C؟</h2><p class="sub">C هي أساس أنظمة التشغيل والأنظمة المدمجة وكثير من اللغات الحديثة. تعلمها يعطيك فهمًا حقيقيًا لما يحدث داخل الحاسب.</p>
+<div class="grid"><div class="card"><span class="ic">*p</span><h3>فهم الذاكرة</h3><p>تتعامل مباشرة مع العناوين وStack وHeap، فتفهم لماذا تحدث الأخطاء لا كيف تتجنبها فقط.</p></div>
+<div class="card"><span class="ic">C17</span><h3>أساس قوي</h3><p>بعد C يصبح تعلم C++ وRust وأنظمة التشغيل والـ embedded أسهل بكثير.</p></div>
+<div class="card"><span class="ic">{ }</span><h3>تعلم بالتطبيق</h3><p>كل درس فيه أمثلة وأخطاء شائعة وأسئلة، ثم اختبارات بمستويات تقيس ما تعلمته.</p></div>
+<div class="card"><span class="ic">ISO</span><h3>معيار واضح</h3><p>نعتمد C17 كأساس مستقر للتدريس مع توضيح فروق C23، ونميّز بين المعيار وخصائص المترجم ونظام التشغيل.</p></div></div>
+<h2 style="margin-top:44px">لمن هذا الكورس؟</h2><p class="sub">للمبتدئين الذين يبدأون من الصفر، وطلاب الحاسب والهندسة، ومن يريد فهم المؤشرات والذاكرة بعمق. لا يشترط خبرة سابقة.</p></div></section>
+
+<section id="memory"><div class="wrap mem"><div><h2>Master the Memory</h2><p class="sub">الفرق بين من يكتب كود C ومن يتقنها هو فهم الذاكرة. في هذا الكورس نتتبع كل متغير وكل عنوان حتى ترى ما يحدث فعلًا.</p>
+<ul class="pts"><li><b>Pointers:</b> من العنوان إلى Function Pointers.</li><li><b>Stack &amp; Heap:</b> متى وأين تُحجز الذاكرة.</li><li><b>Safety:</b> كشف leaks وoverflows بالأدوات.</li></ul>
+<p style="margin-top:18px"><a class="btn p" href="learn.html">Start Learning</a></p></div>
+<svg viewBox="0 0 400 320" role="img" aria-label="Memory layout: Stack, Heap, Data, Text" font-family="JetBrains Mono,monospace" font-size="15"><rect x="60" y="10" width="280" height="62" rx="12" fill="#12307f" stroke="#2D8CFF"/><text x="200" y="47" fill="#fff" text-anchor="middle">Stack  ↓</text>
+<rect x="60" y="86" width="280" height="62" rx="12" fill="#0C1A45" stroke="#1A2D6B" stroke-dasharray="6"/><text x="200" y="123" fill="#9FB2D9" text-anchor="middle">free space</text>
+<rect x="60" y="162" width="280" height="62" rx="12" fill="#5a3300" stroke="#FF9A1F"/><text x="200" y="199" fill="#FFB649" text-anchor="middle">Heap  ↑  malloc()</text>
+<rect x="60" y="238" width="135" height="62" rx="12" fill="#12307f" stroke="#5CC8FF"/><text x="127" y="274" fill="#fff" text-anchor="middle">Data/BSS</text>
+<rect x="205" y="238" width="135" height="62" rx="12" fill="#12307f" stroke="#5CC8FF"/><text x="272" y="274" fill="#fff" text-anchor="middle">Text</text>
+<circle class="pu" cx="200" cy="30" r="5" fill="#FF9A1F"/><circle class="pu" cx="200" cy="182" r="5" fill="#2D8CFF"/><path class="pu" d="M360 30 V182" stroke="#FF9A1F" stroke-width="2" stroke-dasharray="5" fill="none"/></svg></div></section>
+
+<section id="curriculum" class="alt"><div class="wrap"><h2>المنهج: 12 مرحلة</h2><p class="sub">تسلسل منطقي من الأساسيات إلى الهندسة الاحترافية. اضغط على أي مرحلة لتفتح دروسها.</p>
+<div class="grid" id="stages"></div><p style="margin-top:24px"><a class="btn p" href="learn.html">Start Learning</a></p></div></section>
+
+<section id="quizzes"><div class="wrap"><h2>الاختبارات</h2><p class="sub">اختبر نفسك في ثلاثة مستويات: مبتدئ ومتوسط ومتقدم.</p><div class="qg">
+<a class="qc" style="--c:#34D399" href="quizzes.html#l1"><div class="tile" style="--c:#34D399"><span>int x</span><i></i><i></i><i></i></div><span class="qb">مبتدئ</span><p>أساسيات اللغة والأنواع والعوامل والتحكم.</p><span class="btn big">ابدأ الاختبار</span></a>
+<a class="qc" style="--c:#2D8CFF" href="quizzes.html#l2"><div class="tile" style="--c:#2D8CFF"><span>*p</span><i></i><i></i><i></i></div><span class="qb">متوسط</span><p>الدوال والمصفوفات والمؤشرات والذاكرة.</p><span class="btn big">ابدأ الاختبار</span></a>
+<a class="qc" style="--c:#FF9A1F" href="quizzes.html#l3"><div class="tile" style="--c:#FF9A1F"><span>heap</span><i></i><i></i><i></i></div><span class="qb">متقدم</span><p>الهياكل والملفات والمفاهيم المتقدمة.</p><span class="btn big">ابدأ الاختبار</span></a></div></div></section>
+
+<section id="instructor" class="alt"><div class="wrap"><h2>المدرب</h2><p class="sub">تعرّف على مدرب الكورس ومنهجه في التعليم.</p>
+<div class="ins"><div class="ip"><img src="assets/instructor.jpg" alt="Eng : Muhammad Sayed" loading="lazy"></div>
+<div class="ib"><h3>Eng : Muhammad Sayed</h3><p class="tag">Programming Instructor &amp; Founder of NextGen Academy</p>
+<p>أؤمن أن الفهم يسبق الحفظ: نشرح لماذا يعمل الكود قبل كيف نكتبه، ثم نطبّق ونختبر ما تعلمناه خطوة بخطوة.</p>
+<div class="g3"><div class="mini"><b>فلسفة التدريس</b><span>شرح واضح بالعربية مع الحفاظ على المصطلحات الإنجليزية.</span></div><div class="mini"><b>التركيز</b><span>تعليم البرمجة بعمق من الأساسيات حتى الذاكرة والمؤشرات.</span></div><div class="mini"><b>الأكاديمية</b><span>NextGen Academy: منهج منظم، اختبارات، ومتابعة للتقدم.</span></div></div>
+<div class="btns"><a class="btn p" href="learn.html">Start Learning</a><a class="btn" href="#contact">تواصل مع المدرب</a></div></div></div></div></section>
+
+<section><div class="wrap"><h2>أسئلة شائعة</h2>
+<details><summary>لماذا يُطلب مني إدخال بياناتي؟</summary><p>لنعرض لك لوحة تقدم باسمك وهدفك. الاسم والعمر والهدف تُحفظ على جهازك فقط ولا تُرسل لأي خادم.</p></details>
+<details><summary>هل أحتاج خبرة سابقة؟</summary><p>لا، المنهج يبدأ من أساسيات الحاسب.</p></details>
+<details><summary>هل تقدمي محفوظ على حساب؟</summary><p>حاليًا يُحفظ في localStorage على جهازك فقط، وليس حسابًا ولا مزامنة سحابية.</p></details></div></section>
+
+<section><div class="wrap"><div class="cta"><h2>Join NextGen Academy</h2><p>ابدأ رحلتك من الأساسيات إلى كتابة برمجيات حقيقية بلغة C، بشرح عربي ومصطلحات إنجليزية ومشاريع عملية.</p><div class="btns c"><a class="btn p" href="learn.html">Start Learning</a><a class="btn" href="#curriculum">Discover the Curriculum</a></div></div></div></section>
+
+<section id="contact" class="alt"><div class="wrap"><h2>Join NextGen Academy</h2><p class="sub">تواصل معنا للاستفسار عن الكورس.</p><div class="soc" id="soc"></div></div></section>
+</main>
+<footer id="ft" class="foot"></footer>
+<script src="js/config.js"></script><script src="js/footer.js"></script><script src="data/curriculum.js"></script><script src="data/lessons.js"></script><script src="js/app.js"></script></body></html>

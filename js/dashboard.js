@@ -1,0 +1,18 @@
+LESSONS.sort((a,b)=>a.stage-b.stage||(a.ord||0)-(b.ord||0));
+const $=s=>document.querySelector(s),J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+requireStudent(S=>{const P=J("nextgen-c-progress-v1",{}),Q=J("nextgen-quiz-v1",{});P.done=P.done||{};P.qs=P.qs||{};P.days=P.days||[];
+const tot=LESSONS.length,dn=LESSONS.filter(l=>P.done[l.id]).length,pc=Math.round(dn/tot*100);
+const qa=Object.values(P.qs),qp=qa.length?Math.round(qa.reduce((a,x)=>a+x.ok/x.total,0)/qa.length*100):0;
+let st=0;const D=new Set(P.days);for(let d=new Date();D.has(d.toISOString().slice(0,10));d.setDate(d.getDate()-1))st++;
+const mins=LESSONS.filter(l=>P.done[l.id]).reduce((a,l)=>a+l.min,0),C=2*Math.PI*54;
+const ach=[["أول درس",dn>=1],["خمسة دروس",dn>=5],["نصف المنهج",dn>=tot/2],["أنهيت المنهج",dn===tot],["اجتزت اختبار بـ 80%+",Object.values(Q).some(x=>x.best/x.total>=.8)],["3 أيام تعلم",st>=3]];
+const cur=LESSONS.find(l=>l.id===P.cur)||LESSONS[0];
+$("#db").innerHTML=`<section class="dh"><div><span class="tag">لوحة الطالب</span><h1 style="font-size:2rem">أهلًا ${S.name} 👋</h1><div class="chips"><span>العمر: ${S.age}</span><span>المستوى: ${S.level}</span><span>الهدف: ${S.goal}</span></div><div class="btns" style="margin-top:18px"><a class="btn p" href="learn.html#${cur.id}">${dn?"أكمل من حيث توقفت":"ابدأ أول درس"}</a><a class="btn" href="quizzes.html">اختبارات المستويات</a></div></div>
+<svg viewBox="0 0 130 130" class="ring" role="img" aria-label="${pc}% مكتمل"><circle cx="65" cy="65" r="54" fill="none" stroke="#1A2D6B" stroke-width="12"/><circle cx="65" cy="65" r="54" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}" transform="rotate(-90 65 65)"/><defs><linearGradient id="g"><stop stop-color="#2D8CFF"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient></defs><text x="65" y="72" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">${pc}%</text></svg></section>
+<div class="stat"><div class="card"><b>${dn}/${tot}</b>دروس مكتملة</div><div class="card"><b>${tot-dn}</b>دروس متبقية</div><div class="card"><b>${qp}%</b>متوسط اختبارات الدروس</div><div class="card"><b>${st}</b>أيام متتالية</div><div class="card"><b>${mins}</b>دقيقة تعلم</div></div>
+<h2>التقدم حسب المراحل</h2>${STAGES.map((s,i)=>{const ls=LESSONS.filter(l=>l.stage===i),d=ls.filter(l=>P.done[l.id]).length,p=ls.length?d/ls.length*100:0;return `<div class="sp" style="--c:${STAGE_UI[i][1]}"><span dir="ltr">${i+1}. ${s[0]}</span><div class="bar2"><i style="width:${p}%;background:var(--c)"></i></div><small>${d}/${ls.length}</small></div>`}).join("")}
+<h2>اختبارات المستويات</h2><div class="grid">${QUIZ_LEVELS.map(l=>{const q=Q[l.id];return `<div class="card" style="border-color:${l.color}"><h3>${l.title}</h3><p>${q?`أفضل نتيجة ${q.best}/${q.total} في ${q.tries} محاولة`:"لم تجرّب بعد"}</p></div>`}).join("")}</div>
+<h2>الدروس</h2><div class="tbl">${LESSONS.map(l=>{const q=P.qs[l.id];return `<a class="row" href="learn.html#${l.id}"><span dir="ltr">${l.title}</span><span>${P.done[l.id]?"✓ مكتمل":"غير مكتمل"}</span><span>${q?q.ok+"/"+q.total:"—"}</span></a>`}).join("")}</div>
+<h2>الإنجازات</h2><div class="grid">${ach.map(([n,o])=>`<div class="card ach ${o?"on":""}"><span class="ic">${o?"★":"☆"}</span><h3>${n}</h3></div>`).join("")}</div>
+<p style="margin-top:28px"><button class="btn" id="rs">إعادة ضبط البيانات</button></p><p class="fb">البيانات محفوظة على هذا الجهاز فقط (localStorage) وليست حسابًا ولا تُزامَن مع أي خادم.</p>`;
+$("#rs").onclick=()=>{if(confirm("سيتم حذف بياناتك وتقدمك من هذا الجهاز. متابعة؟")){["nextgen-student-v1","nextgen-c-progress-v1","nextgen-quiz-v1"].forEach(k=>localStorage.removeItem(k));location.reload()}}});
